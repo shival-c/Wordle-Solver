@@ -1,10 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 import './App.css';
 import Tile from './components/Tile.jsx'
+import Buttons from './components/Buttons.jsx'
 
 function App() {
   const [guess, setGuess] = useState(["", "", "", "", ""]);
   const [validAnswersList, setValidAnswersList] = useState("")
+  const [bestAnswer, setBestAnswer] = useState("")
   // For letterColors
     // G = green
     // Y = yellow
@@ -66,7 +68,7 @@ function App() {
     };
   }, []);
 
-  function shouldRemove(arr, grayLetters, yellowLetters) {
+  function shouldRemove(arr, grayLetters, yellowLetters, greenLetters) {
     // Remove words that don't contain all yellow letters or contain any gray letters
     if (!yellowLetters.every(item => arr.includes(item))) {
       return false
@@ -84,6 +86,14 @@ function App() {
       }
       if (arr[index] !== guess[index].toLowerCase()
         && letterColors.current[index] === 'G') {
+        return false
+      }
+
+      // Remove words with repeated letters
+      if (arr[index] === guess[index].toLowerCase()
+        && greenLetters.includes(arr[index])
+        && letterColors.current[index] !== 'G'
+      ) {
         return false
       }
     }
@@ -112,62 +122,79 @@ function App() {
       }
     })
 
+    // Make set incase repeated letters
+    grayLetters = new Set(grayLetters)
+    yellowLetters = new Set(yellowLetters)
+    greenLetters = new Set(greenLetters)
+
+    // Remove common elements of green and gray from gray letters, so letters with gray arent instantly deleted if they are also in green
+    for (const x of greenLetters) {
+      grayLetters.delete(x)
+    }
+
+    // Remove common elements of yellow and gray for same reason above
+    for (const x of yellowLetters) {
+      grayLetters.delete(x)
+    }
+
+    // Make into list again for later
+    grayLetters = [...grayLetters]
+    yellowLetters = [...yellowLetters]
+    greenLetters = [...greenLetters]
+
     validAnswers.current = validAnswers.current.filter((inner) => {
-      return shouldRemove(inner, grayLetters, yellowLetters)
+      return shouldRemove(inner, grayLetters, yellowLetters, greenLetters)
     })
 
     // Present words in appropriate order
     // First get the most used letters from each position
-    const firstLetterCount = new Map([
+    const letterCount = new Map([
       ["a", 0], ["b", 0], ["c", 0], ["d", 0], ["e", 0], ["f", 0], ["g", 0], ["h", 0], ["i", 0], ["j", 0], ["k", 0], ["l", 0], ["m", 0], ["n", 0], ["o", 0], ["p", 0], ["q", 0], ["r", 0], ["s", 0], ["t", 0], ["u", 0], ["v", 0], ["w", 0], ["x", 0], ["y", 0], ["z", 0]
     ])
-    const secondLetterCount = new Map(firstLetterCount)
-    const thirdLetterCount = new Map(firstLetterCount)
-    const fourthLetterCount = new Map(firstLetterCount)
-    const fifthLetterCount = new Map(firstLetterCount)
 
     for (const x of validAnswers.current) {
-      for (const y in x) {
-        if (y === '0') {
-          firstLetterCount.set(x[y], firstLetterCount.get(x[y]) + 1)
-        } else if (y === '1') {
-          secondLetterCount.set(x[y], secondLetterCount.get(x[y]) + 1)
-        } else if (y === '2') {
-          thirdLetterCount.set(x[y], thirdLetterCount.get(x[y]) + 1)
-        } else if (y === '3') {
-          fourthLetterCount.set(x[y], fourthLetterCount.get(x[y]) + 1)
-        } else if (y === '4') {
-          fifthLetterCount.set(x[y], fifthLetterCount.get(x[y]) + 1)
-        }
+      for (const y of x) {
+        letterCount.set(y, letterCount.get(y) + 1)
       }
     }
 
     // Set green letters to 0 so it doesnt skew scores of words (not useful yet)
     greenLetters.forEach(e => {
-      firstLetterCount.set(e, 0)
-      secondLetterCount.set(e, 0)
-      thirdLetterCount.set(e, 0)
-      fourthLetterCount.set(e, 0)
-      fifthLetterCount.set(e, 0)
+      letterCount.set(e, 0)
     })
 
-    // Get top 10 best scoring words from validAnswers
+    // Find best word from allWords
+    let bestScore = -1
+    let bestScoreUniq = -1
+    let bestWordUniq = ""
+    let bestWord = ""
+    allWords.current.forEach(inner => {
+      let score = 0
+
+      const isUniq = (new Set(inner).size === inner.length)
+
+      for (const x of inner) {
+        score += letterCount.get(x)
+      }
+
+      if (isUniq && score > bestScoreUniq) {
+        bestScoreUniq = score
+        bestWordUniq = inner
+      } else if (score > bestScore) {
+        bestScore = score
+        bestWord = inner
+      }
+    })
+
+    setBestAnswer(bestScoreUniq === "" ? bestWord : bestWordUniq)
+
+    // Arrange words from validAnswers best to worst
     let bestWords = new Map()
     validAnswers.current.forEach((inner) => {
       let score = 0
 
-      for (const x in inner) {
-        if (x === '0') {
-          score += firstLetterCount.get(inner[x])
-        } else if (x === '1') {
-          score += secondLetterCount.get(inner[x])
-        } else if (x === '2') {
-          score += thirdLetterCount.get(inner[x])
-        } else if (x === '3') {
-          score += fourthLetterCount.get(inner[x])
-        } else if (x === '4') {
-          score += fifthLetterCount.get(inner[x])
-        }
+      for (const x of inner) {
+        score += letterCount.get(x)
       }
 
       bestWords.set(inner, score)
@@ -185,8 +212,16 @@ function App() {
     setGuess(['','','','',''])
   }
 
+  function handleReset() {
+    setGuess(['','','','',''])
+    validAnswers.current = [...validAnswersCopy.current]
+    setBestAnswer('')
+    setValidAnswersList([])
+  }
+
   return (
-    <div style={{ backgroundColor:'#080808', height:"100vh" }}>
+    <div className="outer-container">
+      <h1 className="title">WORDLE SOLVER</h1>
       <div className="tile-container">
         {guess.map((letter, index) => (
           <Tile
@@ -200,11 +235,19 @@ function App() {
       </div>
 
       <h3>Best Answer (will likely narrow down possible answers the most)</h3>
+      <div className='text-container'>
+        <p>{bestAnswer}</p>
+      </div>
 
-      <h3>Best Answer from Wordle Answer List</h3>
-      <p>{validAnswersList}</p>
+      <h3>Best Answer from Wordle Answer List (ordered best to worst)</h3>
+      <div className='text-container'>
+        <p>{validAnswersList}</p>
+      </div>
 
-      <button onClick={handleCalc}>submit</button>
+      <div className='buttons-container'>
+        <Buttons props={{ name: 'submit', handleFunc: handleCalc }}/>
+        <Buttons props={{ name: 'reset', handleFunc: handleReset }}/>
+      </div>
     </div>
   );
 }
