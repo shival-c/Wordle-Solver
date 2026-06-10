@@ -221,7 +221,9 @@ function App() {
 
   return (
     <div className="outer-container">
-      <h1 className="title">WORDLE SOLVER</h1>
+      <div className="title-container">
+        <h1 className="title">WORDLE SOLVER</h1>
+      </div>
       <div className="tile-container">
         {guess.map((letter, index) => (
           <Tile
