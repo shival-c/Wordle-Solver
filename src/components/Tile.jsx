@@ -1,14 +1,28 @@
 import { useState, useEffect } from 'react'
 
-function Tile({ letter, pos, letterColors }) {
+function Tile({ letter, pos, letterColors, heldKeys }) {
+    const gray = '#121213'
+    const yellow = '#B59F3B'
+    const green = '#538D4E'
+
     const [color, setColor] = useState({
-        backgroundColor: "#121213"
+        backgroundColor: gray
     })
 
     useEffect(() => {
         if (letter === '') {
-            setColor({ backgroundColor: "#121213" });
+            setColor({ backgroundColor: gray });
             letterColors.current[pos] = 'g'
+        }
+
+        if (letter !== '') {
+            if (heldKeys.current.gt) {
+                setColor({ backgroundColor: green })
+                letterColors.current[pos] = 'G'
+            } else if (heldKeys.current.lt) {
+                setColor({ backgroundColor: yellow })
+                letterColors.current[pos] = 'Y'
+            }
         }
     }, [letter]);
 
@@ -20,14 +34,14 @@ function Tile({ letter, pos, letterColors }) {
             return
         }
 
-        if (color.backgroundColor === '#121213') {
-            setColor({ backgroundColor:"#B59F3B" })
+        if (color.backgroundColor === gray) {
+            setColor({ backgroundColor:yellow })
             letterColors.current[pos] = 'Y'
-        } else if (color.backgroundColor === '#B59F3B') {
-            setColor({ backgroundColor:"#538D4E" })
+        } else if (color.backgroundColor === yellow) {
+            setColor({ backgroundColor:green })
             letterColors.current[pos] = 'G'
         } else {
-            setColor({ backgroundColor:"#121213" })
+            setColor({ backgroundColor:gray })
             letterColors.current[pos] = 'g'
         }
     }

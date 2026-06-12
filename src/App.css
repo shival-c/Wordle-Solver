@@ -26,6 +26,7 @@
   color: white;
   font-size: 4.5rem;
   text-decoration: underline;
+  margin-top: 15px;
 }
 
 .title-container {
@@ -34,13 +35,12 @@
 }
 
 .outer-container {
-/*   background-color: #080808; */
   background-color: #121213;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  padding-left: 50px;
-  padding-right: 50px;
+  padding-left: 8vw;
+  padding-right: 8vw;
   height: 100vh;
   overflow: auto;
 }
@@ -61,20 +61,58 @@
 }
 
 .instructions-text {
-  position: fixed;
-  top: 0;
-  right: 20px;
+  text-align: right;
+  margin: 0;
+  margin-top: 15px;
   text-decoration: underline;
   cursor: pointer;
 }
 
 .instructions-text:hover {
-  position: fixed;
-  top: 0;
-  right: 20px;
+  text-align: right;
+  margin: 0;
+  margin-top: 15px;
   text-decoration: underline;
   cursor: pointer;
   color: lightgray;
+}
+
+.close-text {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.close-text:hover {
+  text-decoration: underline;
+  cursor: pointer;
+  color: lightgray;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+
+  background: rgba(1, 1, 1, 0.7);
+  backdrop-filter: blur(40px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 1000;
+}
+
+.modal {
+  background: #121213;
+  padding: 20px;
+  border: 1px dotted gray;
+  width: 550px;
+  height: 385px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  color: white;
 }
 
 p {
@@ -87,5 +125,5 @@ h3 {
   color: white;
   font-family: "Karnak Condensed", "Rockwell Condensed", Impact, serif;
   font-weight: 550;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
 }

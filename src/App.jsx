@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import './App.css';
 import Tile from './components/Tile.jsx'
 import Buttons from './components/Buttons.jsx'
-// import BasicModal from './components/BasicModal.jsx'
+import BasicModal from './components/BasicModal.jsx'
 
 function App() {
   const [guess, setGuess] = useState(["", "", "", "", ""]);
@@ -17,6 +17,11 @@ function App() {
   let validAnswers = useRef([])
   const validAnswersCopy = useRef([])
 
+  const heldKeys = useRef({
+    lt: false,
+    gt: false,
+  });
+
   // Fetching txt files
   useEffect(() => {
     Promise.all([
@@ -26,9 +31,6 @@ function App() {
       allWords.current = text1.split(/\r?\n/).filter(Boolean);
       validAnswers.current = text2.split(/\r?\n/).filter(Boolean);
       validAnswersCopy.current = [...validAnswers.current]
-
-      console.log(allWords.current)
-      console.log(validAnswersCopy.current)
     });
   }, []);
 
@@ -60,15 +62,29 @@ function App() {
           return next;
         });
       }
+
+      if (e.key === '[') heldKeys.current.lt = true
+      if (e.key === ']') heldKeys.current.gt = true
+      if (e.key === 'Enter') {
+        handleCalc()
+      }
+    };
+
+    const handleKeyUp = (e) => {
+      if (e.key === "[") heldKeys.current.lt = false;
+      if (e.key === "]") heldKeys.current.gt = false;
     };
 
     window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keyup", handleKeyUp);
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keyup", handleKeyUp);
     };
   }, []);
 
+  // This function is used to check what words should be removed from validGuesses
   function shouldRemove(arr, grayLetters, yellowLetters, greenLetters) {
     // Remove words that don't contain all yellow letters or contain any gray letters
     if (!yellowLetters.every(item => arr.includes(item))) {
@@ -103,9 +119,6 @@ function App() {
   }
 
   function handleCalc() {
-    // console.log(letterColors.current)
-    // console.log(guess)
-    // console.log(validAnswers.current.length)
     // Store gray and yellow letters separately for word removal
     // Store green letters separately for maps
     let grayLetters = []
@@ -220,14 +233,9 @@ function App() {
     setValidAnswersList([])
   }
 
-  function handleOpen() {
-    console.log('clicked')
-    return
-  }
-
   return (
     <div className="outer-container">
-    <p className="instructions-text" onClick={handleOpen}>How to Use?</p>
+      <BasicModal />
       <div className="title-container">
         <h1 className="title">WORDLE SOLVER</h1>
       </div>
@@ -239,6 +247,7 @@ function App() {
           letter={letter}
           pos={index}
           letterColors={letterColors}
+          heldKeys={heldKeys}
           />
         ))}
       </div>
