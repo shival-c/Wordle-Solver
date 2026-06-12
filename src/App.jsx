@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import './App.css';
 import Tile from './components/Tile.jsx'
 import Buttons from './components/Buttons.jsx'
+// import BasicModal from './components/BasicModal.jsx'
 
 function App() {
   const [guess, setGuess] = useState(["", "", "", "", ""]);
@@ -219,8 +220,14 @@ function App() {
     setValidAnswersList([])
   }
 
+  function handleOpen() {
+    console.log('clicked')
+    return
+  }
+
   return (
     <div className="outer-container">
+    <p className="instructions-text" onClick={handleOpen}>How to Use?</p>
       <div className="title-container">
         <h1 className="title">WORDLE SOLVER</h1>
       </div>
@@ -236,18 +243,22 @@ function App() {
         ))}
       </div>
 
-      <h3>Best Answer (will likely narrow down possible answers the most)</h3>
-      <div className='text-container'>
-        <p>{bestAnswer}</p>
+      <div>
+        <h3>Best Answer (will likely narrow down possible answers the most)</h3>
+        <div className='text-container'>
+          <p>{bestAnswer}</p>
+        </div>
       </div>
 
-      <h3>Best Answer from Wordle Answer List (ordered best to worst)</h3>
-      <div className='text-container'>
-        <p>{validAnswersList}</p>
+      <div>
+        <h3>Best Answer from Wordle Answer List (ordered best to worst)</h3>
+        <div className='text-container'>
+          <p>{validAnswersList}</p>
+        </div>
       </div>
 
       <div className='buttons-container'>
-        <Buttons props={{ name: 'submit', handleFunc: handleCalc }}/>
+        <Buttons props={{ name: 'submit', handleFunc: handleCalc, guess: guess }}/>
         <Buttons props={{ name: 'reset', handleFunc: handleReset }}/>
       </div>
     </div>
