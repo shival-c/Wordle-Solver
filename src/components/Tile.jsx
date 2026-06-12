@@ -24,6 +24,8 @@ function Tile({ letter, pos, letterColors, heldKeys }) {
                 letterColors.current[pos] = 'Y'
             }
         }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [letter]);
 
     function changeColor() {

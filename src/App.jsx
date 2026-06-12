@@ -65,9 +65,6 @@ function App() {
 
       if (e.key === '[') heldKeys.current.lt = true
       if (e.key === ']') heldKeys.current.gt = true
-      if (e.key === 'Enter') {
-        handleCalc()
-      }
     };
 
     const handleKeyUp = (e) => {
