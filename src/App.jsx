@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import './App.css';
 import Tile from './components/Tile.jsx'
-import Buttons from './components/Buttons.jsx'
+import Buttons from './components/Button.jsx'
 import BasicModal from './components/BasicModal.jsx'
 
 function App() {
