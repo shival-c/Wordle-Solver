@@ -1,39 +1,3 @@
-.tile-container {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 50px;
-}
-
-.tile {
-  border: 2px solid white;
-  border-radius: 10px;
-  margin: 22px;
-  padding: 50px;
-  height: 70px;
-  width: 70px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-  font-family: "Franklin Gothic Medium", Arial, sans-serif;
-  font-weight: 700;
-  font-size: 5rem;
-}
-
-.title {
-  font-family: "Karnak Condensed", "Rockwell Condensed", Impact, serif;
-  font-weight: 700;
-  color: white;
-  font-size: 4.5rem;
-  text-decoration: underline;
-  margin-top: 15px;
-}
-
-.title-container {
-  display: flex;
-  justify-content: center;
-}
-
 .outer-container {
   background-color: #121213;
   display: flex;
@@ -43,35 +7,28 @@
   padding-right: 8vw;
   height: 100vh;
   overflow: auto;
+  position: relative;
 }
 
-.buttons-container {
+
+/* ////////////////////////////////////////////////// */
+/* HEADER AND MODAL */
+/* ////////////////////////////////////////////////// */
+.header-container {
   display: flex;
-  gap: 30px;
-  margin-top: 40px;
-  justify-content: center;
-}
-
-.text-container {
-  border: 1px solid white;
-  padding-left: 20px;
-  margin-left: 20px;
-  border-radius: 10px;
-  padding-right: 20px;
+  justify-content: space-between;
+  position: absolute;
+  left: 10px;
+  right: 20px;
+  top: 0;
 }
 
 .instructions-text {
-  text-align: right;
-  margin: 0;
-  margin-top: 15px;
   text-decoration: underline;
   cursor: pointer;
 }
 
 .instructions-text:hover {
-  text-align: right;
-  margin: 0;
-  margin-top: 15px;
   text-decoration: underline;
   cursor: pointer;
   color: lightgray;
@@ -115,6 +72,76 @@
   color: white;
 }
 
+/* ////////////////////////////////////////////////// */
+/* TITLE */
+/* ////////////////////////////////////////////////// */
+.title {
+  font-family: "Karnak Condensed", "Rockwell Condensed", Impact, serif;
+  font-weight: 700;
+  color: white;
+  font-size: 4.5rem;
+  text-decoration: underline;
+  margin-top: 15px;
+}
+
+.title-container {
+  display: flex;
+  justify-content: center;
+}
+
+
+/* ////////////////////////////////////////////////// */
+/* TILE */
+/* ////////////////////////////////////////////////// */
+.tile-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+.tile {
+  border: 2px solid white;
+  border-radius: 10px;
+  margin: 22px;
+  padding: 50px;
+  height: 70px;
+  width: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: "Franklin Gothic Medium", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 5rem;
+}
+
+
+/* ////////////////////////////////////////////////// */
+/* BODY TEXT */
+/* ////////////////////////////////////////////////// */
+.text-container {
+  border: 1px solid white;
+  padding-left: 20px;
+  margin-left: 20px;
+  border-radius: 10px;
+  padding-right: 20px;
+}
+
+
+/* ////////////////////////////////////////////////// */
+/* BUTTONS */
+/* ////////////////////////////////////////////////// */
+.buttons-container {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+  justify-content: center;
+}
+
+
+/* ////////////////////////////////////////////////// */
+/* BROAD */
+/* ////////////////////////////////////////////////// */
 p {
   color: white;
   font-family: "Karnak Condensed", "Rockwell Condensed", Impact, serif;

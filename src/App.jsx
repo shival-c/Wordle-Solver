@@ -3,6 +3,7 @@ import './App.css';
 import Tile from './components/Tile.jsx'
 import Buttons from './components/Button.jsx'
 import BasicModal from './components/BasicModal.jsx'
+import Slider from './components/Slider.jsx'
 
 function App() {
   const [guess, setGuess] = useState(["", "", "", "", ""]);
@@ -232,7 +233,10 @@ function App() {
 
   return (
     <div className="outer-container">
-      <BasicModal />
+      <div className='header-container'>
+        <Slider />
+        <BasicModal />
+      </div>
       <div className="title-container">
         <h1 className="title">WORDLE SOLVER</h1>
       </div>
