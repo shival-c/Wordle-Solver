@@ -4,8 +4,18 @@ import Tile from './components/Tile.jsx'
 import Buttons from './components/Button.jsx'
 import BasicModal from './components/BasicModal.jsx'
 import Slider from './components/Slider.jsx'
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 
 function App() {
+  // Setup for light mode
+  const [mode, setMode] = useState('dark')
+
+  const theme = createTheme({
+    palette: {
+      mode
+    }
+  })
+
   const [guess, setGuess] = useState(["", "", "", "", ""]);
   const [validAnswersList, setValidAnswersList] = useState("")
   const [bestAnswer, setBestAnswer] = useState("")
@@ -232,15 +242,16 @@ function App() {
   }
 
   return (
-    <div className="outer-container">
-      <div className='header-container'>
-        <Slider />
+    <ThemeProvider theme={theme}>
+    <div className={`outer-container ${mode==='light'?'outer-container-light':''}`}>
+      <div className={`header-container`}>
+        <Slider handleFunc={setMode} />
         <BasicModal />
       </div>
-      <div className="title-container">
-        <h1 className="title">WORDLE SOLVER</h1>
+      <div className={`title-container`}>
+        <h1 className={`title ${mode==='light'?'title-light':''}`}>WORDLE SOLVER</h1>
       </div>
-      <div className="tile-container">
+      <div className={`tile-container`}>
         {guess.map((letter, index) => (
           <Tile
           key={index}
@@ -253,14 +264,14 @@ function App() {
         ))}
       </div>
 
-      <div>
+      <div className={`body-text ${mode==='light'?'body-text-light':''}`}>
         <h3>Best Answer (will likely narrow down possible answers the most)</h3>
         <div className='text-container'>
           <p>{bestAnswer}</p>
         </div>
       </div>
 
-      <div>
+      <div className={`body-text ${mode==='light'?'body-text-light':''}`}>
         <h3>Best Answer from Wordle Answer List (ordered best to worst)</h3>
         <div className='text-container'>
           <p>{validAnswersList}</p>
@@ -272,6 +283,7 @@ function App() {
         <Buttons props={{ name: 'reset', handleFunc: handleReset }}/>
       </div>
     </div>
+    </ThemeProvider>
   );
 }
 

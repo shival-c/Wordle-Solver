@@ -1,15 +1,20 @@
 .outer-container {
   background-color: #121213;
+
   display: flex;
   flex-direction: column;
   justify-content: space-around;
+
   padding-left: 8vw;
   padding-right: 8vw;
   height: 100vh;
   overflow: auto;
+
   position: relative;
 }
-
+.outer-container-light {
+  background-color: whitesmoke;
+}
 
 /* ////////////////////////////////////////////////// */
 /* HEADER AND MODAL */
@@ -26,6 +31,10 @@
 .instructions-text {
   text-decoration: underline;
   cursor: pointer;
+  color: white;
+}
+.instructions-text-light {
+  color: black;
 }
 
 .instructions-text:hover {
@@ -83,6 +92,9 @@
   text-decoration: underline;
   margin-top: 15px;
 }
+.title-light {
+  color: black
+}
 
 .title-container {
   display: flex;
@@ -102,17 +114,25 @@
 .tile {
   border: 2px solid white;
   border-radius: 10px;
+
   margin: 22px;
   padding: 50px;
   height: 70px;
   width: 70px;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   color: white;
   font-family: "Franklin Gothic Medium", Arial, sans-serif;
   font-weight: 700;
   font-size: 5rem;
+}
+.tile-light {
+  border-color: black;
+
+  color: black
 }
 
 
@@ -125,6 +145,13 @@
   margin-left: 20px;
   border-radius: 10px;
   padding-right: 20px;
+}
+
+.body-text {
+  color: white;
+}
+.body-text-light {
+  color: black;
 }
 
 
@@ -143,13 +170,11 @@
 /* BROAD */
 /* ////////////////////////////////////////////////// */
 p {
-  color: white;
   font-family: "Karnak Condensed", "Rockwell Condensed", Impact, serif;
   font-size: 1.3rem;
 }
 
 h3 {
-  color: white;
   font-family: "Karnak Condensed", "Rockwell Condensed", Impact, serif;
   font-weight: 550;
   font-size: 1.5rem;

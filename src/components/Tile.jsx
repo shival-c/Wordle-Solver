@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react'
+import { useTheme } from '@mui/material/styles';
 
 function Tile({ letter, pos, letterColors, heldKeys }) {
+    const theme = useTheme().palette.mode
+
     const gray = '#121213'
     const yellow = '#B59F3B'
     const green = '#538D4E'
@@ -8,6 +11,7 @@ function Tile({ letter, pos, letterColors, heldKeys }) {
     const [color, setColor] = useState({
         backgroundColor: gray
     })
+
 
     useEffect(() => {
         if (letter === '') {
@@ -50,7 +54,7 @@ function Tile({ letter, pos, letterColors, heldKeys }) {
 
     return (
         <div
-        className="tile"
+        className={`tile ${theme==='light'?'tile-light':''}`}
         style={color}
         onClick={changeColor}
         >

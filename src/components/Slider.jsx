@@ -31,7 +31,6 @@ const MaterialUISwitch = styled(Switch)(({ theme }) => ({
     },
   },
   '& .MuiSwitch-thumb': {
-    // backgroundColor: '#001e3c',
     backgroundColor: '#AF005F',
     width: 32,
     height: 32,
@@ -62,13 +61,20 @@ const MaterialUISwitch = styled(Switch)(({ theme }) => ({
   },
 }));
 
-export default function Slider() {
+export default function Slider({ handleFunc }) {
+  const theme = useTheme()
+
+  function handleClick() {
+    handleFunc(theme.palette.mode === 'dark'?'light':'dark')
+  }
+
   return (
     <FormGroup>
       <FormControlLabel
         control={<MaterialUISwitch sx={{ m: 1 }} defaultChecked />}
         className='slider'
         style={{marginTop: '10px'}}
+        onClick={handleClick}
       />
     </FormGroup>
   );
